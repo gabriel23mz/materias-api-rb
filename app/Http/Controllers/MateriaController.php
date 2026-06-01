@@ -42,6 +42,14 @@ use OpenApi\Attributes as OA;
         )
     ]
 )]
+#[OA\Schema(
+    schema: "ErrorResponse",
+    type: "object",
+    properties: [
+        new OA\Property(property: "success", type: "boolean", example: false),
+        new OA\Property(property: "message", type: "string", example: "Error de conexión con la base de datos.")
+    ]
+)]
 class MateriaController extends Controller
 {
     /* =========================
@@ -53,11 +61,19 @@ class MateriaController extends Controller
         description: 'Retorna todas las materias registradas en el sistema.',
         tags: ['Materias'],
         responses: [
-            new OA\Response(
+            
+        new OA\Response(
                 response: 200,
                 description: 'Listado de materias obtenido correctamente',
                 content: new OA\JsonContent(
                     ref: '#/components/schemas/MateriaListResponse'
+                )
+            ),
+            new OA\Response(
+                response: 500,
+                description: 'Error interno del servidor',
+                content: new OA\JsonContent(
+                    ref: '#/components/schemas/ErrorResponse'
                 )
             )
         ]
@@ -103,6 +119,13 @@ class MateriaController extends Controller
                         "success" => false,
                         "message" => "Materia no encontrada"
                     ]
+                )
+            ),
+            new OA\Response(
+                response: 500,
+                description: 'Error interno del servidor',
+                content: new OA\JsonContent(
+                    ref: '#/components/schemas/ErrorResponse'
                 )
             )
         ]
@@ -162,6 +185,13 @@ class MateriaController extends Controller
                             "nombre" => ["The nombre field is required."]
                         ]
                     ]
+                )
+            ),
+            new OA\Response(
+                response: 500,
+                description: 'Error interno del servidor',
+                content: new OA\JsonContent(
+                    ref: '#/components/schemas/ErrorResponse'
                 )
             )
         ]
@@ -232,6 +262,13 @@ class MateriaController extends Controller
                         "message" => "Materia no encontrada"
                     ]
                 )
+            ),
+            new OA\Response(
+                response: 500,
+                description: 'Error interno del servidor',
+                content: new OA\JsonContent(
+                    ref: '#/components/schemas/ErrorResponse'
+                )
             )
         ]
     )]
@@ -300,6 +337,13 @@ class MateriaController extends Controller
                         "success" => false,
                         "message" => "Materia no encontrada"
                     ]
+                )
+            ),
+            new OA\Response(
+                response: 500,
+                description: 'Error interno del servidor',
+                content: new OA\JsonContent(
+                    ref: '#/components/schemas/ErrorResponse'
                 )
             )
         ]
